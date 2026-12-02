@@ -1,0 +1,130 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            STUDENT<span>HUB.</span>
+        </div>
+
+        <h4>Main Menu</h4>
+
+        <a href="{% url 'home' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'home' %}">
+            All Students
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="detail-container">
+
+            <!-- Back Link -->
+            <a href="{% url 'home' %}" class="back-link">
+                ← Back to Students
+            </a>
+
+
+            <!-- Student Information -->
+            <div class="detail-card">
+
+                <h2>{{ student.name }}</h2>
+
+                <p class="detail-subtitle">
+                    Student Profile Information
+                </p>
+
+
+                <div class="detail-row">
+
+                    <span>Student ID</span>
+
+                    <strong>
+                        {{ student.id }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>Full Name</span>
+
+                    <strong>
+                        {{ student.name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>Age</span>
+
+                    <strong>
+                        {{ student.age }} Years
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>Course</span>
+
+                    <strong>
+                        {{ student.course }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>City</span>
+
+                    <strong>
+                        {{ student.city }}
+                    </strong>
+
+                </div>
+
+
+                <!-- Back Button -->
+                <a href="{% url 'home' %}" class="back-button">
+                    Back to Student List
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

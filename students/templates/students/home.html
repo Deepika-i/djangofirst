@@ -1,0 +1,183 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Directory</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            STUDENT<span>HUB.</span>
+        </div>
+
+        <h4>Main Menu</h4>
+
+        <a href="{% url 'home' %}" class="active">
+            Dashboard
+        </a>
+
+        <a href="{% url 'home' %}">
+            All Students
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Student Directory</h1>
+
+                <p>
+                    Manage and explore student information.
+                </p>
+            </div>
+
+            <div class="profile">
+                Student Portal
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-box">
+
+            <h2>Welcome to StudentHub!</h2>
+
+            <p>
+                Find student information, explore courses
+                and search students by their city.
+            </p>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <h2>Find a Student</h2>
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Enter city name..."
+                    value="{{ city|default:'' }}"
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Student List Heading -->
+        <div class="student-heading">
+
+            <h2>Our Students</h2>
+
+            <span>
+                {{ students|length }} Students Found
+            </span>
+
+        </div>
+
+
+        <!-- Display Students -->
+        {% if students %}
+
+            <div class="student-grid">
+
+                {% for student in students %}
+
+                    <div class="student-card">
+
+                        <div class="student-top">
+
+                            <div class="student-avatar">
+                                {{ student.name|first }}
+                            </div>
+
+                            <div class="student-info">
+
+                                <h3>{{ student.name }}</h3>
+
+                                <p>
+                                    Student ID: {{ student.id }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-meta">
+
+                            <p>
+                                Course: {{ student.course }}
+                            </p>
+
+                        </div>
+
+
+                        <span class="city-tag">
+                            {{ student.city }}
+                        </span>
+
+
+                        <a
+                            href="{% url 'student_detail' student.id %}"
+                            class="details-link"
+                        >
+                            View Student Details →
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <h3>No Students Found!</h3>
+
+                <p>
+                    Try searching with another city.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

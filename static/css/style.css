@@ -1,0 +1,403 @@
+
+/* ==============================
+   STUDENT DIRECTORY - MAIN CSS
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F5F1EB;
+    color: #292D3E;
+}
+
+/* Main Layout */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #252A40;
+    color: white;
+    padding: 35px 22px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 55px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #E99A72;
+}
+
+.sidebar h4 {
+    color: #A9AEC0;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #D6D9E2;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #414760;
+    color: #F5AE87;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 45px;
+    min-width: 0;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.top-header h1 {
+    font-size: 30px;
+}
+
+.top-header p {
+    color: #777B88;
+    margin-top: 8px;
+}
+
+.profile {
+    background: #E9D8CB;
+    color: #70452F;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* Welcome Section */
+
+.welcome-box {
+    background: #DCE5E0;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.welcome-box h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.welcome-box p {
+    color: #58665F;
+    line-height: 1.6;
+}
+
+/* Search Section */
+
+.search-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.search-section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    border: 1px solid #DDDDE3;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #C76D49;
+}
+
+.search-form button {
+    background: #C76D49;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: #A95334;
+}
+
+/* Student Heading */
+
+.student-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.student-heading h2 {
+    font-size: 22px;
+}
+
+.student-heading span {
+    color: #858895;
+    font-size: 14px;
+}
+
+/* Student Cards */
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.student-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #E9E5DF;
+    transition: 0.3s;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.student-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    background: #F3E1D6;
+    color: #A95334;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.student-info h3 {
+    margin-bottom: 5px;
+}
+
+.student-info p {
+    color: #858895;
+    font-size: 13px;
+}
+
+.student-meta {
+    border-top: 1px solid #EEEEF0;
+    padding-top: 15px;
+    margin-bottom: 18px;
+    color: #666B79;
+    font-size: 14px;
+}
+
+.city-tag {
+    display: inline-block;
+    background: #E9F0EB;
+    color: #52745F;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.details-link {
+    display: block;
+    text-decoration: none;
+    color: #C76D49;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.details-link:hover {
+    color: #252A40;
+}
+
+/* No Students Found */
+
+.empty-message {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    color: #777B88;
+    text-align: center;
+}
+
+/* Student Details Page */
+
+.detail-container {
+    max-width: 750px;
+    margin: 30px auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #C76D49;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.detail-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #E9E5DF;
+}
+
+.detail-card h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.detail-subtitle {
+    color: #858895;
+    margin-bottom: 25px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #EEEEF0;
+}
+
+.detail-row span {
+    color: #858895;
+}
+
+.detail-row strong {
+    text-align: right;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #C76D49;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background: #A95334;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .student-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar h4 {
+        margin-bottom: 10px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 4px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .top-header h1 {
+        font-size: 24px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .detail-card {
+        padding: 22px;
+    }
+}
